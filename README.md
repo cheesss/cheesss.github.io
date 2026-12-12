@@ -35,20 +35,19 @@ Two dev-server caveats:
 ## Design
 
 - English only. Source Serif 4 for headings, Inter for body and UI, both bundled locally.
-- Off-white background with navy type and orange contact markers. The home page includes a draggable, illustrative mug model. The model is synthetic and the historical videos come from the cleared media manifest.
-- 1152 px container with a stacked mobile layout. The navigation keeps Research, About, CV and Contact available at 320 px.
+- Light grey background, dark ink, navy links and a 1180 px container. Long sections use a heading column and a content column.
 - Method diagrams are static SVG block diagrams on the page background with thin ink strokes; the author's own contribution is outlined with a dashed navy region. Captions are numbered `Figure n.` and `Video n.` in page order.
 
 ## Pages
 
-- `/` — current affiliation, interactive perception example, ongoing research, previous projects, experience and education.
-- `/research/` — ongoing research followed by the four evaluated case studies and their evidence.
+- `/` — academic introduction, RB10 evaluation video and compact research index.
+- `/research/` — four case studies and a short entry for ongoing work.
 - `/research/<slug>/` — one page per project with an in-page contents nav (Problem · Key result · Contribution · Experiment · Method · Results · Limitations).
 - `/about/` — education, research experience with advisor, awards, technical skills.
 
 ## Content model
 
-The ongoing SQ study is in `src/components/CurrentResearch.astro`. Its concept illustration does not report experimental results.
+The homepage and Research page share the ordered list in `src/research.ts`. The ongoing SQ entry links to `/research/#sq` and has no reported metrics.
 
 Research case studies live in `src/content/projects`. Each project declares title, period, status, summary, contribution, optional `problem` / `approach` / `findings` paragraphs, individual role, team contribution, metrics, methods, limitations, media, links, featured status, and order. Astro validates the schema during checks and builds.
 

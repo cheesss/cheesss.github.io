@@ -5,10 +5,10 @@ const projects = ['recovery-aware-lpb', 'ragtal-dna-hero', 'vlm-lmtg', 'llm-traj
 test('home communicates research direction and exposes primary actions', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: /Cho Hyun Joon/ })).toBeVisible();
-  await expect(page.getByText('robots use vision and touch', { exact: false })).toBeVisible();
+  await expect(page.getByText('robot learning for physical manipulation under distribution shift', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'All research, with figures and evaluation conditions →' })).toHaveAttribute('href', '/research/');
   await expect(page.getByRole('link', { name: 'Academic CV (PDF)' }).first()).toHaveAttribute('href', '/cv/Cho_Hyun_Joon_CV.pdf');
-  await expect(page.locator('.project video source')).toHaveAttribute('src', '/media/videos/lpb-home-hero.mp4');
+  await expect(page.locator('.intro-visual video source')).toHaveAttribute('src', '/media/videos/lpb-home-hero.mp4');
   await expect(page.getByRole('link', { name: 'chohjender@g.skku.edu' }).first()).toHaveAttribute('href', 'mailto:chohjender@g.skku.edu');
   await expect(page.locator('body')).toHaveJSProperty('scrollWidth', await page.locator('body').evaluate((el) => el.clientWidth));
 });
@@ -49,17 +49,16 @@ test('core content remains available without JavaScript', async ({ browser }) =>
   const page = await context.newPage();
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: /Cho Hyun Joon/ })).toBeVisible();
-  await expect(page.locator('#mug-demo .fallback')).toBeVisible();
-  await expect(page.locator('#mug-demo button').first()).toBeHidden();
-  await expect(page.getByRole('heading', { level: 2, name: 'Selected earlier work', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Research', exact: true })).toBeVisible();
+  await expect(page.locator('.project-index a[href="/research/#sq"]')).toBeVisible();
   await expect(page.getByRole('link', { name: /Recovery-Aware LPB/ }).first()).toBeVisible();
   await context.close();
 });
 
-test('research index lists all four projects with figures and evaluation conditions', async ({ page }) => {
+test('research index lists four case studies and one ongoing study', async ({ page }) => {
   await page.goto('/research/');
   await expect(page.getByRole('heading', { level: 1, name: 'Research' })).toBeVisible();
-  await expect(page.locator('article.entry')).toHaveCount(4);
+  await expect(page.locator('article.entry')).toHaveCount(5);
   await expect(page.locator('article.entry .thumb img')).toHaveCount(4);
   await expect(page.getByRole('link', { name: 'Project page' })).toHaveCount(4);
   await expect(page.getByText('146 successes', { exact: false }).first()).toBeVisible();
@@ -87,7 +86,7 @@ test('reduced motion disables continuous CSS animation', async ({ browser }) => 
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('.project video')).toHaveJSProperty('paused', true);
+  await expect(page.locator('.intro-visual video')).toHaveJSProperty('paused', true);
   await context.close();
 });
 
@@ -179,28 +178,20 @@ test('mobile detail and 404 pages do not overflow horizontally', async ({ browse
   await context.close();
 });
 
-test('the SQ illustration responds to touch modes, rotation and keyboard reset', async ({ page }) => {
+test('SQ is one ongoing entry alongside the existing research, below the RB10 introduction', async ({ page }) => {
   await page.goto('/');
-  const figure = page.locator('#mug-demo');
-  const mug = figure.locator('canvas');
-  await expect(mug).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-  const pixels = () => mug.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL().length);
-  const initial = await pixels();
-  await figure.getByRole('button', { name: 'Vision only' }).click();
-  await expect(figure.getByRole('button', { name: 'Vision only' })).toHaveAttribute('aria-pressed', 'true');
-  expect(await pixels()).not.toBe(initial);
-  await figure.getByRole('button', { name: 'Vision + touch' }).click();
-  await figure.getByRole('button', { name: 'Rotate right' }).click();
-  expect(await pixels()).not.toBe(initial);
-  await figure.getByRole('button', { name: 'Rotate left' }).click();
-  expect(await pixels()).toBe(initial);
-  await mug.press('ArrowRight');
-  expect(await pixels()).not.toBe(initial);
-  await mug.press('Home');
-  expect(await pixels()).toBe(initial);
-  await page.locator('#research summary').click();
-  await expect(page.getByText('I evaluate reconstruction in simulation', { exact: false })).toBeVisible();
+  await expect(page.locator('canvas, #mug-demo')).toHaveCount(0);
+  await expect(page.locator('.intro video[data-autoplay="true"]')).toBeVisible();
+  const rows = page.locator('.project-index li');
+  await expect(rows).toHaveCount(5);
+  await expect(rows.first()).toContainText('Recovery-Aware LPB');
+  const study = rows.filter({ hasText: 'Ongoing' });
+  await expect(study).toHaveCount(1);
+  await expect(study).toContainText('RILAB, Korea University');
+  await study.getByRole('link').click();
+  await expect(page).toHaveURL(/\/research\/#sq$/);
+  await expect(page.locator('article#sq')).toBeInViewport();
+  await expect(page.locator('article#sq')).toContainText('superquadrics (SQs)');
 });
 
 test('public identity and ongoing research stay consistent across pages', async ({ page }) => {
@@ -210,9 +201,8 @@ test('public identity and ongoing research stay consistent across pages', async 
     await expect(page.locator('body')).not.toContainText(/Hyeon/i);
     await expect(page.locator('header a[href*="CV.pdf"]')).toHaveAttribute('href', '/cv/Cho_Hyun_Joon_CV.pdf');
   }
-  await page.goto('/research/');
-  await expect(page.locator('#research')).toContainText('superquadrics');
-  await expect(page.locator('#research details')).toHaveAttribute('open', '');
+  await page.goto('/about/');
+  await expect(page.locator('a[href="/research/#sq"]')).toBeVisible();
 });
 
 test('a failed clip offers a direct link without autoplay', async ({ page }) => {
