@@ -2,12 +2,14 @@
 @import '@fontsource-variable/source-serif-4';
 
 :root {
-  --bg: #f3f4f5;
-  --ink: #16191d;
-  --ink-soft: #545b61;
-  --accent: #1f4f8f;
+  --hot: #b64721;
+  --mono: ui-monospace, Consolas, monospace;
+  --bg: #fbfbf8;
+  --ink: #12283b;
+  --ink-soft: #526678;
+  --accent: #075b82;
   --accent-light: #e4ecf7;
-  --line: #d9dbde;
+  --line: #cfd8dd;
   --line-dark: #a7abb0;
   --serif: 'Source Serif 4 Variable', Georgia, serif;
   --sans: 'Inter Variable', Inter, system-ui, sans-serif;
@@ -32,7 +34,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { color: var(--ink); background: var(--accent-light); }
 
-.container { width: min(1180px, calc(100% - 4rem)); margin-inline: auto; }
+.container { width: min(1152px, calc(100% - 4rem)); margin-inline: auto; }
 .split { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 .split > h2 { margin-bottom: 0; }
 .section { padding-block: 2.5rem; }
@@ -65,7 +67,7 @@ caption { caption-side: bottom; padding-top: 0.6rem; text-align: left; }
 
 @media (max-width: 700px) {
   body { font-size: 16px; }
-  .container { width: min(calc(100% - 2rem), 1180px); }
+  .container { width: min(calc(100% - 2rem), 1152px); }
   .split { grid-template-columns: 1fr; gap: 0.75rem; }
   .section { padding-block: 2rem; }
   h1 { font-size: 1.7rem; }

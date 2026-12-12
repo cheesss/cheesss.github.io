@@ -20,12 +20,11 @@ const socialImage = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f3f4f5" />
+    <meta name="theme-color" content="#fbfbf8" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cho Hyeon Joon · Research Portfolio" />
+    <meta property="og:site_name" content="Cho Hyun Joon · Research Portfolio" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -41,5 +40,26 @@ const socialImage = new URL(image, Astro.site);
     <Header />
     <main id="main-content"><slot /></main>
     <Footer />
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLVideoElement>('main video').forEach((video) => {
+        const source = video.querySelector('source');
+        if (!source) return;
+        const showLink = () => {
+          const caption = video.closest('figure')?.querySelector('figcaption');
+          if (!caption || caption.querySelector('a[data-video-fallback]')) return;
+          const link = document.createElement('a');
+          link.dataset.videoFallback = '';
+          link.href = source.src;
+          link.textContent = 'Download the video (MP4)';
+          link.download = '';
+          caption.append(' · ', link);
+        };
+        source.addEventListener('error', showLink);
+        video.addEventListener('error', showLink);
+        if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showLink();
+        if (!reduceMotion && video.dataset.autoplay === 'true') video.play().catch(() => undefined);
+      });
+    </script>
   </body>
 </html>

@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "cv": "node scripts/render-cv.mjs",
     "check": "astro check",
     "validate": "node scripts/validate-content.mjs && node scripts/check-media.mjs && node scripts/audit-public.mjs",
     "build": "pnpm validate && astro build && node scripts/prepare-pages-artifact.mjs",

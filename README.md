@@ -1,4 +1,4 @@
-# Cho Hyeon Joon — Academic Research Portfolio
+# Cho Hyun Joon — Academic Research Portfolio
 
 Live at <https://cheesss.github.io/>.
 
@@ -35,18 +35,20 @@ Two dev-server caveats:
 ## Design
 
 - English only. Source Serif 4 for headings, Inter for body and UI, both bundled locally.
-- Neutral light palette: `#f3f4f5` background, near-black ink, a single navy link colour. No shadows, gradients, cards, badges, uppercase labels, or decorative animation.
-- 1180 px container; long sections use a heading column plus a content column. Body copy is capped at about 46 rem.
+- Off-white background with navy type and orange contact markers. The home page includes a draggable, illustrative mug model. The model is synthetic and the historical videos come from the cleared media manifest.
+- 1152 px container with a stacked mobile layout. The navigation keeps Research, About, CV and Contact available at 320 px.
 - Method diagrams are static SVG block diagrams on the page background with thin ink strokes; the author's own contribution is outlined with a dashed navy region. Captions are numbered `Figure n.` and `Video n.` in page order.
 
 ## Pages
 
-- `/` — name, affiliation, two-paragraph research statement, hero video, and a one-line index of the four projects with their headline metric. Built to be read in one screen.
-- `/research/` — the full project list: method-figure thumbnail, first sentence of the problem, contribution, headline metric with its condition, links.
+- `/` — current affiliation, interactive perception example, ongoing research, previous projects, experience and education.
+- `/research/` — ongoing research followed by the four evaluated case studies and their evidence.
 - `/research/<slug>/` — one page per project with an in-page contents nav (Problem · Key result · Contribution · Experiment · Method · Results · Limitations).
 - `/about/` — education, research experience with advisor, awards, technical skills.
 
 ## Content model
+
+The ongoing SQ study is in `src/components/CurrentResearch.astro`. Its concept illustration does not report experimental results.
 
 Research case studies live in `src/content/projects`. Each project declares title, period, status, summary, contribution, optional `problem` / `approach` / `findings` paragraphs, individual role, team contribution, metrics, methods, limitations, media, links, featured status, and order. Astro validates the schema during checks and builds.
 
@@ -61,11 +63,15 @@ To add a project:
 3. Register every published asset in `content/media-manifest.json`.
 4. Run `pnpm check`, `pnpm build`, and `pnpm test`.
 
-Only link a project repository when its public history and README clearly substantiate Cho Hyeon Joon's contribution. Otherwise leave `links: []`; the page then shows "Available on request."
+Only link a project repository when its public history and README clearly substantiate Cho Hyun Joon's contribution. Otherwise leave `links: []`; the page then shows "Available on request."
+
+## Academic CV
+
+Edit `content/cv.html` and run `pnpm cv` with Playwright Chromium installed. The script writes the current PDF and its legacy alias. Keep the two dated PDFs as snapshots.
 
 ## Media policy and budget
 
-- Faces: Cho Hyeon Joon has approved showing his own face (recorded in the manifest with the date). Any other identifiable person must be pixelated before publication; the mask window and frame counts are logged next to the source in `content/raw-media/`.
+- Faces: Cho Hyun Joon has approved showing his own face (recorded in the manifest with the date). Any other identifiable person must be pixelated before publication; the mask window and frame counts are logged next to the source in `content/raw-media/`.
 - Videos: H.264 MP4, 720p or lower, muted, fast-start, no more than 8 MB each. Assets marked `intendedUse: "Hero"` are limited to 5 MB; the current homepage video is registered as `Hero and Evidence` and therefore uses the 8 MB budget.
 - Posters: WebP, no more than 250 KB. General images: WebP or AVIF, no more than 350 KB.
 - Published media total: no more than 45 MB.

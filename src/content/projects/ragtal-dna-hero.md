@@ -27,7 +27,7 @@ metrics:
     label: Rollouts per model
     note: Real-robot evaluation runs used for model comparison.
   - value: Grand Prize
-    label: DNA Capstone Design
+    label: DNA-HERO, Sungkyunkwan University stage
     note: Awarded for the integrated team project.
 methods:
   - Force-feedback teleoperation

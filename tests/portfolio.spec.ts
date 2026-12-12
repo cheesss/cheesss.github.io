@@ -4,11 +4,11 @@ const projects = ['recovery-aware-lpb', 'ragtal-dna-hero', 'vlm-lmtg', 'llm-traj
 
 test('home communicates research direction and exposes primary actions', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: /Cho Hyeon Joon/ })).toBeVisible();
-  await expect(page.getByText('robot learning for physical manipulation under distribution shift', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Cho Hyun Joon/ })).toBeVisible();
+  await expect(page.getByText('robots use vision and touch', { exact: false })).toBeVisible();
   await expect(page.getByRole('link', { name: 'All research, with figures and evaluation conditions →' })).toHaveAttribute('href', '/research/');
-  await expect(page.getByRole('link', { name: 'Academic CV (PDF)' }).first()).toHaveAttribute('href', '/cv/Hyeonjun_Cho_CV.pdf');
-  await expect(page.locator('.intro-visual video source')).toHaveAttribute('src', '/media/videos/lpb-home-hero.mp4');
+  await expect(page.getByRole('link', { name: 'Academic CV (PDF)' }).first()).toHaveAttribute('href', '/cv/Cho_Hyun_Joon_CV.pdf');
+  await expect(page.locator('.project video source')).toHaveAttribute('src', '/media/videos/lpb-home-hero.mp4');
   await expect(page.getByRole('link', { name: 'chohjender@g.skku.edu' }).first()).toHaveAttribute('href', 'mailto:chohjender@g.skku.edu');
   await expect(page.locator('body')).toHaveJSProperty('scrollWidth', await page.locator('body').evaluate((el) => el.clientWidth));
 });
@@ -38,17 +38,21 @@ test('internal links and stable CV asset resolve', async ({ page, request }) => 
     const response = await request.get(href);
     expect(response.ok(), `${href} should resolve`).toBeTruthy();
   }
-  const cv = await request.get('/cv/Hyeonjun_Cho_CV.pdf');
+  const cv = await request.get('/cv/Cho_Hyun_Joon_CV.pdf');
   expect(cv.headers()['content-type']).toContain('application/pdf');
+  const previous = await request.get('/cv/Hyeonjun_Cho_CV.pdf');
+  expect(await previous.body()).toEqual(await cv.body());
 });
 
 test('core content remains available without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 812 } });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: /Cho Hyeon Joon/ })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Research', exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Recovery-Aware LPB for RMP-Induced OOD States' }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Cho Hyun Joon/ })).toBeVisible();
+  await expect(page.locator('#mug-demo .fallback')).toBeVisible();
+  await expect(page.locator('#mug-demo button').first()).toBeHidden();
+  await expect(page.getByRole('heading', { level: 2, name: 'Selected earlier work', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Recovery-Aware LPB/ }).first()).toBeVisible();
   await context.close();
 });
 
@@ -66,6 +70,8 @@ test('about page carries education, advisor, awards, and skills', async ({ page 
   await expect(page.getByRole('heading', { level: 1, name: 'About' })).toBeVisible();
   await expect(page.getByText('B.S. in Mechanical Engineering', { exact: false })).toBeVisible();
   await expect(page.getByText('Advisor: Prof. Hyouk Ryeol Choi', { exact: false })).toBeVisible();
+  await expect(page.getByText('Sep 2026 – Present')).toBeVisible();
+  await expect(page.getByText('Prof. Sungjoon Choi', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Grand Prize', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Technical skills' })).toBeVisible();
 });
@@ -81,7 +87,7 @@ test('reduced motion disables continuous CSS animation', async ({ browser }) => 
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('video[data-autoplay="true"]')).toHaveJSProperty('paused', true);
+  await expect(page.locator('.project video')).toHaveJSProperty('paused', true);
   await context.close();
 });
 
@@ -152,7 +158,7 @@ test('primary mobile navigation remains fully visible at 320px', async ({ browse
   const context = await browser.newContext({ viewport: { width: 320, height: 720 } });
   const page = await context.newPage();
   await page.goto('/');
-  for (const name of ['Research', 'CV', 'Contact']) {
+  for (const name of ['Research', 'About', 'CV', 'Contact']) {
     const link = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name });
     await expect(link).toBeVisible();
     const box = await link.boundingBox();
@@ -171,4 +177,48 @@ test('mobile detail and 404 pages do not overflow horizontally', async ({ browse
     expect(dimensions.scrollWidth, `${path} should fit the viewport`).toBe(dimensions.clientWidth);
   }
   await context.close();
+});
+
+test('the SQ illustration responds to touch modes, rotation and keyboard reset', async ({ page }) => {
+  await page.goto('/');
+  const figure = page.locator('#mug-demo');
+  const mug = figure.locator('canvas');
+  await expect(mug).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const pixels = () => mug.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL().length);
+  const initial = await pixels();
+  await figure.getByRole('button', { name: 'Vision only' }).click();
+  await expect(figure.getByRole('button', { name: 'Vision only' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await pixels()).not.toBe(initial);
+  await figure.getByRole('button', { name: 'Vision + touch' }).click();
+  await figure.getByRole('button', { name: 'Rotate right' }).click();
+  expect(await pixels()).not.toBe(initial);
+  await figure.getByRole('button', { name: 'Rotate left' }).click();
+  expect(await pixels()).toBe(initial);
+  await mug.press('ArrowRight');
+  expect(await pixels()).not.toBe(initial);
+  await mug.press('Home');
+  expect(await pixels()).toBe(initial);
+  await page.locator('#research summary').click();
+  await expect(page.getByText('I evaluate reconstruction in simulation', { exact: false })).toBeVisible();
+});
+
+test('public identity and ongoing research stay consistent across pages', async ({ page }) => {
+  for (const path of ['/', '/about/', '/research/', ...projects.map((slug) => '/research/' + slug + '/')]) {
+    await page.goto(path);
+    await expect(page).toHaveTitle(/Cho Hyun Joon/);
+    await expect(page.locator('body')).not.toContainText(/Hyeon/i);
+    await expect(page.locator('header a[href*="CV.pdf"]')).toHaveAttribute('href', '/cv/Cho_Hyun_Joon_CV.pdf');
+  }
+  await page.goto('/research/');
+  await expect(page.locator('#research')).toContainText('superquadrics');
+  await expect(page.locator('#research details')).toHaveAttribute('open', '');
+});
+
+test('a failed clip offers a direct link without autoplay', async ({ page }) => {
+  await page.goto('/research/recovery-aware-lpb/');
+  const figure = page.locator('.intro-media figure').first();
+  await expect(figure.locator('a[data-video-fallback]')).toHaveCount(0);
+  await figure.locator('source').dispatchEvent('error');
+  await expect(figure.getByRole('link', { name: 'Download the video (MP4)' })).toHaveAttribute('href', /lpb-hero.mp4$/);
 });

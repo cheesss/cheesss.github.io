@@ -42,24 +42,12 @@ const { media, priority = false, label } = Astro.props;
   <figcaption>{label && <strong>{label}</strong>}{label && ' '}{media.caption}</figcaption>
 </figure>
 
-<script>
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay="true"]').forEach((video) => {
-    if (!reduceMotion) video.play().catch(() => undefined);
-    video.addEventListener('error', () => {
-      video.controls = false;
-      video.dataset.failed = 'true';
-    });
-  });
-</script>
-
 <style>
   .media-frame { margin: 0; }
   .media-surface { position: relative; overflow: hidden; aspect-ratio: var(--ratio); background: #e3e5e8; }
   img, video { width: 100%; height: 100%; object-fit: cover; }
   .media-poster { position: absolute; inset: 0; }
   video { position: relative; z-index: 1; background: transparent; }
-  video[data-failed='true'] { visibility: hidden; }
   figcaption strong { color: var(--ink); font-weight: 600; }
   figcaption { max-width: 48rem; margin-top: 0.6rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; }
   .noscript-note { position: absolute; inset: auto 1rem 1rem; margin: 0; padding: 0.5rem; background: var(--bg); font-size: 0.75rem; }

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cho Hyun Joon · Academic CV</title>
+<style>
+@font-face { font-family: Inter; src: url('{{inter}}'); font-weight: 100 900 }
+@font-face { font-family: Source; src: url('{{source-serif-4}}'); font-weight: 200 900 }
+@page { size: A4; margin: 12mm 14mm }
+* { box-sizing: border-box }
+body { width:182mm; color:#233948; margin:0; font: 9.3pt/1.32 Inter,sans-serif }
+header, .entry { display:grid; gap:4mm; grid-template-columns:32mm auto; align-items:baseline }
+header { grid-template-columns:1fr auto; align-items:center }
+h1,h2,h3,p { margin:0 }
+h1 { font:560 27pt/1.2 Source,serif; color:#112d44; letter-spacing:-.045em }
+h2 { font-size:9pt; color:#075b82; margin:3.3mm 0 1.5mm; text-transform:uppercase; letter-spacing:.12em; border-bottom:.65pt solid #9db8c4; padding-bottom:1mm }
+h3 { font:650 11pt/1.27 Source,serif; color:#112d44; margin-bottom:.4mm }
+a { color:#075b82; text-decoration:none }
+address { font-style:normal; text-align:right; font-size:9pt; line-height:1.5 }
+.entry + .entry { margin-top:2.2mm }
+.when { color:#475f70; font-size:8.5pt; font-weight:510 }
+.sub { color:#415767; font-size:9pt }
+strong { font-weight:610 }
+ul { margin:.65mm 0 0; padding-left:3.8mm }
+li + li { margin-top:.5mm }
+li::marker { color:#075b82 }
+#skills .entry + .entry { margin-top:.7mm }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Cho Hyun Joon</h1><p>Robotics · Visuo-tactile perception · Robot learning</p></div>
+  <address><a href="mailto:chohjender@g.skku.edu">chohjender@g.skku.edu</a><br>
+    <a href="https://cheesss.github.io/">cheesss.github.io</a> · <a href="https://github.com/cheesss">GitHub</a></address>
+</header>
+<section>
+  <h2>Education</h2>
+  <div class="entry"><div class="when">Expected 2027</div><div>
+    <h3>Sungkyunkwan University · Suwon, Republic of Korea</h3>
+    <p>B.S. in Mechanical Engineering (Feb 2027) and double major in Physics (Aug 2027).<br>
+    Cumulative GPA 3.78/4.5 (92.8/100) as of August 2026.</p>
+  </div></div>
+</section>
+<section>
+  <h2>Research experience</h2>
+  <div class="entry"><div class="when">Sep 2026 – Present</div><div>
+    <h3>Research Intern · Robot Intelligence Lab (RILAB), Korea University</h3>
+    <p class="sub">Working with Prof. Sungjoon Choi on active visuo-tactile 3D reconstruction.</p>
+    <ul><li>Fit superquadrics to RGB-D observations to estimate the shape and pose of unfamiliar objects. Use touch to distinguish hidden geometry, depth bias and motion.</li>
+      <li>Evaluate how additional touches and viewpoints improve reconstruction in simulation. Analyze depth errors using real RGB-D datasets.</li></ul>
+  </div></div>
+  <div class="entry"><div class="when">Fall 2024 – Present</div><div>
+    <h3>Robotics Innovatory · Sungkyunkwan University</h3>
+    <p class="sub">Undergraduate Researcher · Advised by Prof. Hyouk Ryeol Choi.</p>
+  </div></div>
+</section>
+<section>
+  <h2>Selected research projects</h2>
+  <div class="entry"><div class="when">2026 – Present</div><div>
+    <h3><a href="https://cheesss.github.io/research/recovery-aware-lpb/">Recovery-Aware LPB for RMP-Induced Out-of-Distribution States</a></h3>
+    <p class="sub">Real-robot diffusion policies · Manuscript in preparation</p>
+    <ul><li>Reimplemented Latent Policy Barrier (LPB) and trained its latent dynamics on recovery demonstrations after RMPflow interventions while keeping the base diffusion policy fixed.</li>
+    <li>Built an RB10 and ROS 2 evaluation pipeline synchronizing policy references, executed motions, two camera streams, proximity signals and LPB states.</li>
+    <li>Completed <strong>146 of 160 trials (91.3%)</strong> across eight starting configurations. Success rates were 64.4% for original LPB, 63.8% for fine-tuning and 25.0% for the base policy.</li></ul>
+  </div></div>
+  <div class="entry"><div class="when">2025</div><div>
+    <h3><a href="https://cheesss.github.io/research/ragtal-dna-hero/">Force-Feedback Teleoperation and Imitation Learning</a></h3>
+    <p class="sub">Learning Lead · RAGTAL / DNA-HERO industry-academia team project</p>
+    <ul><li>Led demonstration preprocessing, model training and deployment on an RB10 with dual RGB-D cameras, a force/torque sensor, force feedback and an OnRobot gripper.</li>
+    <li>Compared BC-Transformer and Diffusion Policy over 50 real-robot rollouts per model. The integrated system completed 9 of 10 final trials across three tasks.</li></ul>
+  </div></div>
+  <div class="entry"><div class="when">Spring 2025</div><div>
+    <h3><a href="https://cheesss.github.io/research/vlm-lmtg/">Grounded Language-to-Motion Planning</a></h3>
+    <p>Combined GPT, Lang-SAM, memory and gripper selection for RB10 and PyBullet. The revised system completed 12 of 15 scenarios, up from 9 for the initial system.</p>
+  </div></div>
+  <div class="entry"><div class="when">Winter 2024–25</div><div>
+    <h3><a href="https://cheesss.github.io/research/llm-trajectory-generation/">Zero-Shot Trajectory Generation with Language Models</a></h3>
+    <p>Reproduced LMTG with Franka and PyBullet. Refined waypoints and gripper orientation, added height-based collision checks and began integrating real-world perception.</p>
+  </div></div>
+</section>
+<section>
+  <h2>Honors and awards</h2>
+  <div class="entry"><div class="when">2025</div><div>
+    <p><strong>Grand Prize</strong> · Creative Innovation DNA-HERO Industry-Academia Team Project, Sungkyunkwan University stage. Selected as university representative.</p>
+    <p><strong>Silver Award</strong> · Consortium Creative Capstone Design Competition, National Preliminary Round.</p>
+  </div></div>
+</section>
+<section id="skills">
+  <h2>Technical skills</h2>
+  <div class="entry"><div class="when">Learning</div><div>Python, PyTorch, Robomimic, Diffusion Policy, BC-Transformer, RNN-GMM, Lang-SAM</div></div>
+  <div class="entry"><div class="when">Control &amp; simulation</div><div>ROS, ROS 2, RMPflow, ServoJ, Jacobian control, MuJoCo, robosuite, PyBullet</div></div>
+  <div class="entry"><div class="when">Hardware</div><div>Rainbow Robotics RB10, Intel RealSense, OnRobot and Dynamixel grippers, proximity and force/torque sensors</div></div>
+</section>
+</body>
+</html>

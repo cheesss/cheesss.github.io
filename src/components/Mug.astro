@@ -1,0 +1,160 @@
+<figure id="mug-demo" aria-label="Illustration of hidden geometry">
+  <div class="stage" hidden>
+    <canvas
+      id="mug"
+      width="1120"
+      height="694"
+      tabindex="0"
+      aria-label="Conceptual 3D mug. Drag horizontally or use the left and right arrow keys to rotate the view. Press Home to reset."
+    >
+      A depth camera sees a curved surface. Contact on the far side suggests a handle.
+    </canvas>
+  </div>
+  <figcaption class="figurebar" hidden>
+    <div class="mode" role="group" aria-label="Illustration mode">
+      <button type="button" aria-pressed="false">
+        Vision only
+      </button>
+      <button type="button" aria-pressed="true">
+        Vision + touch
+      </button>
+    </div>
+    <div class="turn" role="group" aria-label="Rotate mug">
+      <button type="button" data-turn="1" aria-label="Rotate left">←</button>
+      <button type="button" data-turn="-1" aria-label="Rotate right">→</button>
+    </div>
+    <span class="guide">Concept illustration · Drag to rotate</span>
+    <span id="alt" class="sr" aria-live="polite">
+      Contact points suggest a possible handle behind the visible surface.
+    </span>
+  </figcaption>
+  <p class="fallback">A camera can miss a mug’s handle. Fingertip contact offers a clue to its shape.</p>
+</figure>
+<script>
+  import { mountMug } from '../scripts/mug';
+  const figure = document.querySelector<HTMLElement>('#mug-demo');
+  if (figure) mountMug(figure);
+</script>
+
+<style>
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+  .figurebar:not([hidden]),
+  .mode {
+    display: flex;
+    align-items: center;
+  }
+  .figurebar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .turn { display: flex; gap: 4px; }
+  .turn button {
+    font-size: 17px;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .turn button:hover { background: #e8edef; }
+  @media (max-width: 1150px) {
+    .figurebar { justify-content: center; }
+    .guide { text-align: center; flex-basis: 100%; }
+  }
+  canvas {
+    width: 100%;
+    display: block;
+    aspect-ratio: 560/347;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .figurebar {
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .mode {
+    padding: 3px;
+    gap: 2px;
+    background: #e8edef;
+    border-radius: 6px;
+  }
+  button {
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 13px;
+    font: 550 13px/1.25 var(--sans);
+    background: none;
+    color: #415a68;
+    cursor: pointer;
+  }
+  button[aria-pressed='true'] {
+    background: #154766;
+    color: white;
+  }
+  button[aria-pressed='false']:hover {
+    background: #d4e0e6;
+  }
+  .guide {
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1050px) {
+    .figurebar {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .guide {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 815px) {
+    figure {
+      width: min(100%, 480px);
+      margin: auto;
+    }
+    .figurebar {
+      margin-top: 2px;
+      justify-content: center;
+    }
+  }
+  @media (max-width: 540px) {
+    .figurebar {
+      justify-content: center;
+      gap: 8px;
+    }
+    .guide {
+      font-size: 11.5px;
+      flex-basis: 100%;
+      text-align: center;
+    }
+    button {
+      font-size: 13px;
+      padding: 10px 15px;
+    }
+  }
+  @media (max-width: 370px) { .mode button { padding-inline: 8px; } }
+  @media print {
+    .turn,
+    .mode,
+    .guide {
+      display: none;
+    }
+    .figurebar:after {
+      content: 'Concept illustration · Vision + touch';
+      font-size: 11px;
+    }
+  }
+</style>

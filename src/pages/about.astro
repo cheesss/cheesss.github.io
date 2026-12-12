@@ -6,19 +6,20 @@ const projects = await getCollection('projects');
 const title = (slug: string) => projects.find((p) => p.id.replace(/\.md$/, '') === slug)?.data.title ?? slug;
 ---
 <BaseLayout
-  title="About · Cho Hyeon Joon"
-  description="Education, research experience, awards, and technical skills of Cho Hyeon Joon, undergraduate researcher in robot learning at Sungkyunkwan University."
+  title="About · Cho Hyun Joon"
+  description="Cho Hyun Joon studies mechanical engineering and physics at Sungkyunkwan University and is a research intern at Korea University’s Robot Intelligence Lab."
 >
   <section class="section page-header">
     <div class="container">
       <h1>About</h1>
       <p>
-        I am an undergraduate researcher at the Robotics Innovatory, Sungkyunkwan University, working on robot learning for
-        physical manipulation under distribution shift: imitation learning and diffusion policies, vision-language manipulation,
-        and safe, recovery-aware robot learning. Most of my evaluation is carried out on a real RB10 manipulator.
+        I’m Cho Hyun Joon, an undergraduate at Sungkyunkwan University and a research intern at{' '}
+        <a href="https://sites.google.com/view/sungjoon-choi/home">Korea University’s Robot Intelligence Lab</a>.
+        I study how robots use vision and touch to reconstruct the shape of unfamiliar objects.
+        My earlier work explored how a robot can return to a learned task after avoiding an obstacle.
       </p>
       <ul class="links">
-        <li><a href="/cv/Hyeonjun_Cho_CV.pdf">Academic CV (PDF)</a></li>
+        <li><a href="/cv/Cho_Hyun_Joon_CV.pdf">Academic CV (PDF)</a></li>
         <li><a href="mailto:chohjender@g.skku.edu">chohjender@g.skku.edu</a></li>
         <li><a href="https://github.com/cheesss" rel="me">GitHub</a></li>
       </ul>
@@ -40,6 +41,14 @@ const title = (slug: string) => projects.find((p) => p.id.replace(/\.md$/, '') =
     <div class="container split">
       <h2>Research experience</h2>
       <dl class="rows">
+        <div>
+          <dt>Sep 2026 – Present</dt>
+          <dd>
+            <strong>Research Intern</strong>, <a href="https://sites.google.com/view/sungjoon-choi/home">Robot Intelligence Lab (RILAB)</a>,
+            Korea University. I work with Prof. Sungjoon Choi on{' '}
+            <a href="/#research">active visuo-tactile 3D reconstruction</a>, using superquadrics to estimate object shape and pose.
+          </dd>
+        </div>
         <div><dt>Fall 2024 – present</dt><dd>Undergraduate Researcher, Robotics Innovatory, Sungkyunkwan University. Advisor: Prof. Hyouk Ryeol Choi.</dd></div>
         <div><dt>2026 – present</dt><dd><a href="/research/recovery-aware-lpb/">{title('recovery-aware-lpb')}</a> — manuscript in preparation.</dd></div>
         <div><dt>2025</dt><dd><a href="/research/ragtal-dna-hero/">{title('ragtal-dna-hero')}</a> — Learning Lead, industry-academia team project.</dd></div>
@@ -64,6 +73,7 @@ const title = (slug: string) => projects.find((p) => p.id.replace(/\.md$/, '') =
       <h2>Technical skills</h2>
       <dl class="rows">
         <div><dt>Languages, frameworks</dt><dd>Python; PyTorch; ROS and ROS 2; Robomimic.</dd></div>
+        <div><dt>3D perception</dt><dd>RGB-D sensing, superquadric fitting, pose estimation and tactile exploration.</dd></div>
         <div><dt>Robot learning</dt><dd>Diffusion Policy; BC-Transformer; RNN-GMM; VLM-based manipulation; Lang-SAM; LMTG.</dd></div>
         <div><dt>Control, simulation</dt><dd>RMP / RMPflow; RB10 ServoJ and Jacobian control; MuJoCo; robosuite; PyBullet.</dd></div>
         <div><dt>Hardware, sensing</dt><dd>Rainbow Robotics RB10; Intel RealSense RGB-D; OnRobot and Dynamixel grippers; proximity and force/torque sensors.</dd></div>
